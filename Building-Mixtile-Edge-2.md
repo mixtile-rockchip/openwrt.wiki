@@ -39,13 +39,9 @@ cd openwrt
 
 ## 3. Checkout the Target Branch
 
-Switch to the branch that is intended for the Mixtile Edge 2 (for example, `mixtile-v24.10.0`):
-
 ```bash
 git checkout mixtile-v24.10.0
 ```
-
-Make sure that you’re on the branch that contains the device-specific configuration for Mixtile Edge 2.
 
 ------
 
@@ -64,7 +60,6 @@ This step downloads package definitions and integrates them into the build syste
 
 ## 5. Configure the Build
 
-There are two common ways to configure your build: using an existing defconfig file or configuring manually.
 
 ### 5.1 Manual Configuration
 
