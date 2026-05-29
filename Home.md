@@ -1,3 +1,5 @@
-Welcome to the openwrt wiki!
-* [Building Mixtile Edge 2](https://github.com/mixtile-rockchip/openwrt/wiki/Building-Mixtile-Edge-2)
-* [Building Mixtile Blade 3](https://github.com/mixtile-rockchip/openwrt/wiki/Building-Mixtile-Blade-3)
+Welcome to the Mixtile OpenWrt wiki.
+
+- [Mixtile OpenWrt Maintenance](Mixtile-OpenWrt-Maintenance) — Branch model, release tags, validation, and publication procedures
+- [Building Mixtile Edge 2](Building-Mixtile-Edge-2)
+- [Building Mixtile Blade 3](Building-Mixtile-Blade-3)
