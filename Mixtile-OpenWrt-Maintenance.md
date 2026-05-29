@@ -4,15 +4,15 @@
 
 ```
 openwrt-24.10 分支 (2 commits on top of upstream tag):
-  ┌── e1961de7  ci: add mixtile-release workflow              ← Commit 2: Workflow
-  ├── 3511a691  rockchip: add Mixtile Edge2 and Blade3 support ← Commit 1: 设备支持 + Config
+  ┌── Commit 2: ci: add mixtile-release workflow
+  ├── Commit 1: rockchip: add Mixtile Edge2 and Blade3 support
   └── <upstream v24.10.x tag>
 
 gh-pages 分支:
   releases/{VERSION}/targets/rockchip/armv8/
     ├── *.img.gz              ← 固件
     ├── sha256sums            ← 校验文件
-    └── packages/             ← kmod 包 (~1093)
+    └── packages/             ← kmod 包
 
 GitHub Release (Draft):
   4 个固件 .img.gz (GitHub 自带 SHA256 校验)
@@ -49,24 +49,23 @@ When upstream releases a new version (e.g. v24.10.7):
 
 ### 1. Prepare source
 
+Clone the new upstream tag and fetch Mixtile commits:
+
 ```bash
-cd /home/mixtile/work
-git clone --bare https://git.openwrt.org/openwrt/openwrt.git /tmp/upstream-bare.git
-git clone --branch v24.10.7 --single-branch /tmp/upstream-bare.git mixtile-v24.10.7-work
-cd mixtile-v24.10.7-work
+git clone --branch v24.10.7 --single-branch <upstream-source> workdir
+cd workdir
+git remote add mixtile https://github.com/mixtile-rockchip/openwrt.git
+git fetch mixtile openwrt-24.10
 ```
 
 ### 2. Cherry-pick Mixtile commits
 
 ```bash
-git remote add mixtile https://github.com/mixtile-rockchip/openwrt.git
-git fetch mixtile openwrt-24.10
-
-# Commit 1: Device support (16 files, rarely conflicts)
-git cherry-pick 3511a691 --no-commit
+# Commit 1: Device support + Config (16 files, rarely conflicts)
+git cherry-pick <device-commit-sha> --no-commit
 
 # Commit 2: Workflow (2 files, may need updates for new upstream changes)
-git cherry-pick e1961de7 --no-commit
+git cherry-pick <workflow-commit-sha> --no-commit
 
 # Resolve conflicts if any, then:
 git add -A
@@ -74,21 +73,15 @@ git commit -m "rockchip: add Mixtile Edge2 and Blade3 support" \
   --author="evtest-hash <84323112+evtest-hash@users.noreply.github.com>"
 ```
 
-### 3. SSH-first validation
+Find current commit SHAs on the `openwrt-24.10` branch.
 
-```bash
-./scripts/feeds update -a && ./scripts/feeds install -a
-cp configs/mixtile-edge2-24.10.config .config && make defconfig
-make -j12 BUILD_LOG=1
+### 3. Validate locally before pushing
 
-# Verify output
-ls bin/targets/rockchip/armv8/*mixtile*
-```
+Build and verify firmware for each board using the matching config file in `configs/`.
 
 ### 4. Push and tag
 
 ```bash
-git remote set-url origin https://github.com/mixtile-rockchip/openwrt.git
 git checkout -b openwrt-24.10
 git push --force origin openwrt-24.10
 
@@ -154,10 +147,4 @@ opkg install kmod-xxx
 
 ## Build machine
 
-```
-SSH:    ssh -p 2222 mixtile@172.22.3.24
-Work:   /home/mixtile/work/
-Cores:  12
-RAM:    16 GB
-Disk:   ~300 GB available
-```
+Internal build infrastructure. Contact the maintainer for access details.
